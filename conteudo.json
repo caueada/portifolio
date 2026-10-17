@@ -113,50 +113,78 @@
     {
       "titulo": "Empresários e comerciantes sentem impacto de aumento do IOF",
       "descricao": "Com entrevista ao deputado federal Rodrigo Gambale.",
-      "link": "https://caueada.wordpress.com/portifolio/",
+      "link": "https://globoplay.globo.com/v/13655581/",
       "mostrar_video": true
     },
     {
       "titulo": "Fiéis que tiveram contato com papa falam sobre legado de Francisco",
       "descricao": "Histórias de quem esteve no Vaticano.",
-      "link": "https://caueada.wordpress.com/portifolio/",
+      "link": "https://globoplay.globo.com/v/13541508/",
       "mostrar_video": true
     },
     {
       "titulo": "Região registra aumento no número de queimadas",
       "descricao": "Alta de quase 51% de 2022 a agosto de 2024. Com Mariana Queiroz, Anielle Santos e Lucas Bello.",
-      "link": "https://caueada.wordpress.com/portifolio/",
+      "link": "https://globoplay.globo.com/v/12909918/",
       "mostrar_video": false
     },
     {
       "titulo": "1º leprosário do Brasil era localizado em Mogi das Cruzes",
       "descricao": "Com Everton Dertonio, e um documentário sobre o tema.",
-      "link": "https://caueada.wordpress.com/portifolio/",
+      "link": "https://globoplay.globo.com/v/13349317/",
       "mostrar_video": false
     },
     {
       "titulo": "Diversos setores se adaptam ao sistema de delivery",
       "descricao": "Pauta idealizada e desenvolvida por mim.",
-      "link": "https://caueada.wordpress.com/portifolio/",
+      "link": "https://globoplay.globo.com/v/13337420/",
       "mostrar_video": false
     },
     {
       "titulo": "Os problemas relacionados a passagens em nível",
       "descricao": "Segurança nas travessias de Mogi das Cruzes.",
-      "link": "https://caueada.wordpress.com/portifolio/",
+      "link": "https://globoplay.globo.com/v/12711142/",
       "mostrar_video": false
     },
     {
       "titulo": "Série histórica sobre Mogi das Cruzes",
       "descricao": "Com Mariana Queiroz: Indústria, Cinturão Verde e Imigrantes.",
-      "link": "https://caueada.wordpress.com/portifolio/",
-      "mostrar_video": false
+      "link": "https://globoplay.globo.com/v/12883963/",
+      "mostrar_video": false,
+      "links": [
+        {
+          "titulo": "Indústria",
+          "link": "https://globoplay.globo.com/v/12883963/"
+        },
+        {
+          "titulo": "Cinturão Verde",
+          "link": "https://globoplay.globo.com/v/12875432/"
+        },
+        {
+          "titulo": "Imigrantes",
+          "link": "https://globoplay.globo.com/v/12900258/"
+        }
+      ]
     },
     {
       "titulo": "Série de reportagens sobre trânsito",
       "descricao": "Maio Amarelo: frota de veículos, idosos e embriaguez.",
-      "link": "https://caueada.wordpress.com/portifolio/",
-      "mostrar_video": false
+      "link": "https://globoplay.globo.com/v/12624042/",
+      "mostrar_video": false,
+      "links": [
+        {
+          "titulo": "Frota de veículos",
+          "link": "https://globoplay.globo.com/v/12624042/"
+        },
+        {
+          "titulo": "Idosos",
+          "link": "https://globoplay.globo.com/v/12605799/"
+        },
+        {
+          "titulo": "Embriaguez",
+          "link": "https://globoplay.globo.com/v/12601817/"
+        }
+      ]
     }
   ],
   "vlrnow": [
