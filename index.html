@@ -73,6 +73,7 @@ section{padding:90px 0 20px}
 .tvi{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
 .tvi .vid{margin-bottom:10px}.tvi h3{font:700 clamp(20px,2.2vw,25px)/1.25 'Playfair Display',serif;margin:2px 0 0}.tvi p{margin:0;color:var(--mute);font-size:16px}
 .tvi .btn{align-self:flex-start;padding:11px 20px;margin-top:10px}
+.series-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.series-links .btn{margin-top:6px;padding:9px 13px;font-size:10px}
 .med{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .med .m{background:linear-gradient(160deg,var(--card),var(--line));aspect-ratio:9/16;position:relative;display:grid;place-items:center;overflow:hidden;transition:transform .4s}
 .med .m.sq{aspect-ratio:1}.med .m.wd{grid-column:span 2;aspect-ratio:16/9}
@@ -139,7 +140,7 @@ fetch("conteudo.json",{cache:"no-store"}).then(function(r){return r.json()}).the
  FEAT=(c.destaques||[]).map(function(x){return [x.tag,x.titulo,x.descricao,x.link,P(x.imagem)]});
  VIDS=(c.videos||[]).map(function(x){return {f:x.formato==="vertical"?"vertical":"horizontal",t:x.titulo,d:x.descricao,youtube:x.youtube,src:"",link:x.link}});
  var a=c.apresentacao||{};APRES={t:a.titulo,youtube:a.youtube,src:"",link:a.link};APDESC=a.descricao;CALLS=(a.chamadas||[]).map(function(x){return {t:x.titulo,yt:x.youtube||"",link:x.link||G1}});
- TVS=(c.tv||[]).map(function(x){return {t:x.titulo,d:x.descricao,link:x.link||"",yt:x.youtube||"",show:!!x.mostrar_video}});
+ TVS=(c.tv||[]).map(function(x){return {t:x.titulo,d:x.descricao,link:x.link||"",links:x.links||[],yt:x.youtube||"",show:!!x.mostrar_video}});
  var F={vertical:"v",quadrado:"s",horizontal:"w"};
  MED=(c.vlrnow||[]).map(function(x){return {k:F[x.formato]||"v",l:x.rotulo,src:P(x.arquivo),youtube:x.youtube}});
  start();
@@ -160,7 +161,7 @@ function sp(s){$("av").innerHTML='<img alt="Cauê Adamuz" src="'+s+'">'}
 if(PHOTO_SRC)sp(PHOTO_SRC);
 if(CV_URL){$("cv").href=CV_URL;$("cv").setAttribute("download","")}else $("cv").onclick=function(e){e.preventDefault();toast("Adicione o arquivo do currículo em CV_URL")};
 if(INSTAGRAM_URL){$("ig").href=INSTAGRAM_URL;$("ig").target="_blank"}else $("ig").onclick=function(e){e.preventDefault();toast("Adicione o link do Instagram em INSTAGRAM_URL")};
-$("bento").innerHTML=FEAT.map(function(x,i){return '<a class="card rv'+(i===0?' big':'')+(x[4]?' has':'')+'" style="transition-delay:'+(i*80)+'ms" href="'+x[3]+'" target="_blank" rel="noopener">'+(x[4]?'<img class="bg" alt="" src="'+x[4]+'"><span class="shade"></span>':'')+'<div><span class="sc mute">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div><span class="go sc">Ler no g1 ↗</span></a>'}).join("");
+$("bento").innerHTML=FEAT.map(function(x,i){return '<a class="card rv'+(i===0?' big':'')+(x[4]?' has':'')+'" style="transition-delay:'+(i*80)+'ms" href="'+x[3]+'" target="_blank" rel="noopener">'+(x[4]?'<img class="bg" alt="" src="'+x[4]+'"><span class="shade"></span>':'')+'<div><span class="sc mute">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div><span class="go sc">'+(x[3]===G1?"Ver perfil no g1 ↗":"Ler no g1 ↗")+'</span></a>'}).join("");
 function vid(v,label){var y=yid(v.youtube);return '<div class="vid'+(v.f==="vertical"?' vert':'')+'">'+(y?emb(y,v.t):v.src?'<video src="'+v.src+'" controls playsinline preload="metadata"></video>':'<span class="play"></span><span class="cap sc"><span>'+(label||"Vídeo")+'</span><a href="'+v.link+'" target="_blank" rel="noopener" style="color:var(--red)">Assistir ↗</a></span>')+'</div>'}
 $("apv").innerHTML=vid(APRES,APRES.t);
 $("calls").innerHTML=CALLS.map(function(x){return '<figure style="margin:0">'+vid({t:x.t,youtube:x.yt,src:"",link:x.link},"Chamada do g1")+'<figcaption class="sc" style="margin-top:12px;color:var(--mute)">'+x.t+'</figcaption></figure>'}).join("")
@@ -178,7 +179,7 @@ function setFmt(f){FMT=f;[].forEach.call($("fmt").children,function(b){b.classLi
 setFmt(VIDS.some(function(v){return v.f==="horizontal"})?"horizontal":"vertical");
 var tvs=TVS.map(function(x,i){x.n=i;return x}).sort(function(a,b){return (b.show||yid(b.yt)?1:0)-(a.show||yid(a.yt)?1:0)||a.n-b.n});
 $("tvl").innerHTML=tvs.map(function(x){var v=(x.show||yid(x.yt))?vid({t:x.t,youtube:x.yt,src:"",link:x.link},"Vídeo em breve"):"";
- return '<article class="tvi">'+v+'<span class="sc red">'+String(x.n+1).padStart(2,"0")+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p>'+(x.link?'<a class="btn sc" href="'+x.link+'" target="_blank" rel="noopener">Ver reportagem <span>↗</span></a>':'')+'</article>'}).join("");
+ return '<article class="tvi">'+v+'<span class="sc red">'+String(x.n+1).padStart(2,"0")+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p>'+(x.links.length?'<div class="series-links">'+x.links.map(function(a){return '<a class="btn sc" href="'+a.link+'" target="_blank" rel="noopener">'+a.titulo+' <span>↗</span></a>'}).join("")+'</div>':x.link?'<a class="btn sc" href="'+x.link+'" target="_blank" rel="noopener">Ver reportagem <span>↗</span></a>':'')+'</article>'}).join("");
 $("med").innerHTML=MED.map(function(m){var c=m.k==="s"?" sq":m.k==="w"?" wd":"";var y=yid(m.youtube);var inner=y?emb(y,m.l):m.src?(/\.mp4|\.webm/.test(m.src)?'<video src="'+m.src+'" controls playsinline></video>':'<img alt="" src="'+m.src+'">'):'<span class="play"></span>';return '<div class="m'+c+'">'+inner+'<span class="tag sc mute">'+m.l+'</span></div>'}).join("");
 $("yr").textContent=new Date().getFullYear();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.08});
