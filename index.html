@@ -133,21 +133,24 @@ footer{padding:0 0 40px;text-align:center;color:var(--mute);font-size:13px}
 var PHOTO_SRC,CV_URL,INSTAGRAM_URL,G1,WP,WORDS,FEAT,VIDS,APRES,TVS,MED,BIO1,BIO2,EMAIL,APDESC,CALLS;
 
 var $=function(i){return document.getElementById(i)};
-var P=function(s){return s?String(s).replace(/^\//,""):""};
+var T=function(s){return typeof s==="string"&&s.trim()?s:""};
+var P=function(s){return T(s).replace(/^\//,"")};
+var L=function(v){return Array.isArray(v)?v.filter(function(x){return x&&typeof x==="object"}):[]};
 fetch("conteudo.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){
- var p=c.perfil||{};PHOTO_SRC=P(p.foto);CV_URL=P(p.curriculo);INSTAGRAM_URL=p.instagram||"";G1=p.g1;WP=p.portfolio_antigo;EMAIL=p.email;BIO1=p.bio_destaque;BIO2=p.bio_complemento;
- WORDS=p.palavras&&p.palavras.length?p.palavras:["reportagem"];
- FEAT=(c.destaques||[]).map(function(x){return [x.tag,x.titulo,x.descricao,x.link,P(x.imagem)]});
- VIDS=(c.videos||[]).map(function(x){return {f:x.formato==="vertical"?"vertical":"horizontal",t:x.titulo,d:x.descricao,youtube:x.youtube,src:"",link:x.link}});
- var a=c.apresentacao||{};APRES={t:a.titulo,youtube:a.youtube,src:"",link:a.link};APDESC=a.descricao;CALLS=(a.chamadas||[]).map(function(x){return {t:x.titulo,yt:x.youtube||"",link:x.link||G1}});
- TVS=(c.tv||[]).map(function(x){return {t:x.titulo,d:x.descricao,link:x.link||"",links:x.links||[],yt:x.youtube||"",show:!!x.mostrar_video}});
+ var p=c.perfil||{};PHOTO_SRC=P(p.foto);CV_URL=P(p.curriculo);INSTAGRAM_URL=T(p.instagram);G1=T(p.g1);WP=T(p.portfolio_antigo);EMAIL=T(p.email);BIO1=T(p.bio_destaque);BIO2=T(p.bio_complemento);
+ WORDS=(Array.isArray(p.palavras)?p.palavras:[]).map(T).filter(Boolean);if(!WORDS.length)WORDS=["reportagem"];
+ FEAT=L(c.destaques).map(function(x){return [T(x.tag),T(x.titulo),T(x.descricao),T(x.link),P(x.imagem)]});
+ VIDS=L(c.videos).map(function(x){return {f:x.formato==="vertical"?"vertical":"horizontal",t:T(x.titulo),d:T(x.descricao),youtube:T(x.youtube),src:"",link:T(x.link)}});
+ var a=c.apresentacao||{};APRES={t:T(a.titulo),youtube:T(a.youtube),src:"",link:T(a.link)};APDESC=T(a.descricao);CALLS=L(a.chamadas).map(function(x){return {t:T(x.titulo),yt:T(x.youtube),link:T(x.link)||G1}});
+ TVS=L(c.tv).map(function(x){return {t:T(x.titulo),d:T(x.descricao),link:T(x.link),links:L(x.links).map(function(a){return {titulo:T(a.titulo),link:T(a.link)}}).filter(function(a){return !!a.link}),yt:T(x.youtube),show:!!x.mostrar_video}});
  var F={vertical:"v",quadrado:"s",horizontal:"w"};
- MED=(c.vlrnow||[]).map(function(x){return {k:F[x.formato]||"v",l:x.rotulo,src:P(x.arquivo),youtube:x.youtube}});
+ MED=L(c.vlrnow).map(function(x){return {k:F[x.formato]||"v",l:T(x.rotulo),src:P(x.arquivo),youtube:T(x.youtube)}});
  start();
 }).catch(function(){document.body.insertAdjacentHTML("afterbegin",'<p style="padding:90px 28px">Não foi possível carregar o conteudo.json. Publique no GitHub Pages ou abra por um servidor local.</p>')});
 function start(){
 $("b1").textContent=BIO1;$("b2").textContent=BIO2;$("apd").textContent=APDESC;
-var em=$("em");em.href="mailto:"+EMAIL;em.textContent=EMAIL;$("lg1").href=G1;$("lwp").href=WP;
+function optionalLink(id,url){var el=$(id);if(url)el.href=url;else{el.removeAttribute("href");el.style.display="none"}}
+var em=$("em");em.textContent=EMAIL;optionalLink("em",EMAIL?"mailto:"+EMAIL:"");optionalLink("lg1",G1);optionalLink("lwp",WP);
 function yid(u){u=u||"";var m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")}
 function emb(y,t){return '<iframe src="https://www.youtube-nocookie.com/embed/'+y+'" title="'+(t||"Vídeo")+'" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>'}
 
@@ -159,10 +162,10 @@ var wi=0,ci=0,del=false,el=$("wd");
  if(!del&&ci<w.length){ci++;setTimeout(t,90)}else if(!del){del=true;setTimeout(t,1800)}else if(ci>0){ci--;setTimeout(t,45)}else{del=false;wi=(wi+1)%WORDS.length;setTimeout(t,250)}})();
 function sp(s){$("av").innerHTML='<img alt="Cauê Adamuz" src="'+s+'">'}
 if(PHOTO_SRC)sp(PHOTO_SRC);
-if(CV_URL){$("cv").href=CV_URL;$("cv").setAttribute("download","")}else $("cv").onclick=function(e){e.preventDefault();toast("Adicione o arquivo do currículo em CV_URL")};
-if(INSTAGRAM_URL){$("ig").href=INSTAGRAM_URL;$("ig").target="_blank"}else $("ig").onclick=function(e){e.preventDefault();toast("Adicione o link do Instagram em INSTAGRAM_URL")};
-$("bento").innerHTML=FEAT.map(function(x,i){return '<a class="card rv'+(i===0?' big':'')+(x[4]?' has':'')+'" style="transition-delay:'+(i*80)+'ms" href="'+x[3]+'" target="_blank" rel="noopener">'+(x[4]?'<img class="bg" alt="" src="'+x[4]+'"><span class="shade"></span>':'')+'<div><span class="sc mute">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div><span class="go sc">'+(x[3]===G1?"Ver perfil no g1 ↗":"Ler no g1 ↗")+'</span></a>'}).join("");
-function vid(v,label){var y=yid(v.youtube);return '<div class="vid'+(v.f==="vertical"?' vert':'')+'">'+(y?emb(y,v.t):v.src?'<video src="'+v.src+'" controls playsinline preload="metadata"></video>':'<span class="play"></span><span class="cap sc"><span>'+(label||"Vídeo")+'</span><a href="'+v.link+'" target="_blank" rel="noopener" style="color:var(--red)">Assistir ↗</a></span>')+'</div>'}
+optionalLink("cv",CV_URL);if(CV_URL)$("cv").setAttribute("download","");
+optionalLink("ig",INSTAGRAM_URL);if(INSTAGRAM_URL)$("ig").target="_blank";
+$("bento").innerHTML=FEAT.map(function(x,i){var tag=x[3]?"a":"article";return '<'+tag+' class="card rv'+(i===0?' big':'')+(x[4]?' has':'')+'" style="transition-delay:'+(i*80)+'ms"'+(x[3]?' href="'+x[3]+'" target="_blank" rel="noopener"':'')+'>'+(x[4]?'<img class="bg" alt="" src="'+x[4]+'"><span class="shade"></span>':'')+'<div><span class="sc mute">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'+(x[3]?'<span class="go sc">'+(x[3]===G1?"Ver perfil no g1 ↗":"Ler no g1 ↗")+'</span>':'')+'</'+tag+'>'}).join("");
+function vid(v,label){var y=yid(v.youtube);return '<div class="vid'+(v.f==="vertical"?' vert':'')+'">'+(y?emb(y,v.t):v.src?'<video src="'+v.src+'" controls playsinline preload="metadata"></video>':'<span class="play"></span><span class="cap sc"><span>'+(label||"Vídeo")+'</span>'+(v.link?'<a href="'+v.link+'" target="_blank" rel="noopener" style="color:var(--red)">Assistir ↗</a>':'')+'</span>')+'</div>'}
 $("apv").innerHTML=vid(APRES,APRES.t);
 $("calls").innerHTML=CALLS.map(function(x){return '<figure style="margin:0">'+vid({t:x.t,youtube:x.yt,src:"",link:x.link},"Chamada do g1")+'<figcaption class="sc" style="margin-top:12px;color:var(--mute)">'+x.t+'</figcaption></figure>'}).join("")
 var FMT="",VI=[];
