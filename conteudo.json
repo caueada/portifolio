@@ -19,41 +19,40 @@
   },
   "destaques": [
     {
-      "tag": "Incêndio",
       "titulo": "Incêndio de grandes proporções atinge indústria química em Itaquaquecetuba",
       "descricao": "Primeira de oito reportagens sobre o caso, com apuração de vários dias.",
       "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/08/04/incendio-de-grandes-proporcoes-atinge-industria-quimica-em-itaquaquecetuba.ghtml",
       "imagem": "media/image-1.png"
     },
     {
-      "tag": "Esporte",
       "titulo": "‘Na Coreia ou no Japão, o penta tá na mão’: como uma frase levou jovem de SP à Copa de 2002",
+      "descricao": " ",
       "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/06/12/na-coreia-ou-no-japao-o-penta-ta-na-mao-como-uma-frase-levou-jovem-de-sp-a-copa-de-2002.ghtml",
       "imagem": "media/image.png"
     },
     {
-      "tag": "Comunidade",
-      "titulo": "Parada LGBT+ é símbolo de resistência e visibilidade em Mogi das Cruzes",
-      "descricao": "Como a Parada foi idealizada e o que ela significa.",
-      "link": "https://g1.globo.com/autores/caue-adamuz/"
+      "titulo": "Justiça condena multinacional a indenizar funcionário que recebeu certificado ‘Escravo CLT’ em SP",
+      "descricao": "  ",
+      "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/09/30/justica-condena-multinacional-a-indenizar-funcionario-que-recebeu-certificado-escravo-clt-em-sp.ghtml",
+      "imagem": "media/g1-minimo-1544x850.avif"
     },
     {
-      "tag": "Clima",
-      "titulo": "Verão deve ter pouca chuva e temperaturas acima da média em 2026",
-      "descricao": "Entrevistas, dados e contexto sobre abastecimento.",
-      "link": "https://g1.globo.com/autores/caue-adamuz/"
+      "titulo": "'Zé do ET’: artesão vende estátuas de extraterrestres que chegam a 2 metros de altura pelo Brasil",
+      "descricao": "  ",
+      "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/09/16/ze-do-et-artesao-vende-estatuas-de-extraterrestres-que-chegam-a-2-metros-de-altura-pelo-brasil.ghtml",
+      "imagem": "media/img-1501.jpg.avif"
     },
     {
-      "tag": "Série",
-      "titulo": "Caminhos de Mogi",
-      "descricao": "Três reportagens pelos 465 anos da cidade.",
-      "link": "https://g1.globo.com/autores/caue-adamuz/"
+      "titulo": "Polícia prende 13 em operação contra cosméticos falsificados da marca da influencer Virgínia",
+      "descricao": "   ",
+      "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/09/03/policia-prende-13-em-operacao-contra-cosmeticos-falsificados-da-marca-da-influencer-virginia.ghtml",
+      "imagem": "media/imagem-14-.avif"
     },
     {
-      "tag": "Cotidiano",
-      "titulo": "Mecânico usa caiaque para resgatar cachorros durante enchente em Suzano",
-      "descricao": "Texto e vídeo para redes sociais.",
-      "link": "https://g1.globo.com/autores/caue-adamuz/"
+      "tag": " ",
+      "titulo": "STF suspende R$ 29 milhões em emendas de Mogi e Suzano em investigação sobre Valdemar Costa Neto",
+      "descricao": "   ",
+      "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/07/10/stf-suspende-r-29-milhoes-em-emendas-de-mogi-e-suzano-em-investigacao-sobre-valdemar-costa-neto.ghtml"
     }
   ],
   "apresentacao": {
@@ -104,7 +103,7 @@
     {
       "titulo": "Conheça a história da Vila de Taquarussu, um refúgio de 100 anos 'escondido' em São Paulo",
       "descricao": "Local foi abrigo de imigrantes italianos e ponto estratégico no distrito rural do Quatinga, em Mogi das Cruzes, mas hoje é pouco conhecido. Com capela centenária e natureza preservada, a vila pode ser visitada com agendamento.",
-      "youtube": "https://youtube.com/shorts/HDun0e8OAWI",
+      "youtube": "https://www.youtube.com/shorts/HDun0e8OAWI",
       "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/07/26/conheca-a-historia-da-vila-de-taquarussu-um-refugio-de-100-anos-escondido-em-sao-paulo.ghtml",
       "formato": "vertical"
     }
@@ -150,41 +149,13 @@
       "titulo": "Série histórica sobre Mogi das Cruzes",
       "descricao": "Com Mariana Queiroz: Indústria, Cinturão Verde e Imigrantes.",
       "link": "https://globoplay.globo.com/v/12883963/",
-      "mostrar_video": false,
-      "links": [
-        {
-          "titulo": "Indústria",
-          "link": "https://globoplay.globo.com/v/12883963/"
-        },
-        {
-          "titulo": "Cinturão Verde",
-          "link": "https://globoplay.globo.com/v/12875432/"
-        },
-        {
-          "titulo": "Imigrantes",
-          "link": "https://globoplay.globo.com/v/12900258/"
-        }
-      ]
+      "mostrar_video": false
     },
     {
       "titulo": "Série de reportagens sobre trânsito",
       "descricao": "Maio Amarelo: frota de veículos, idosos e embriaguez.",
       "link": "https://globoplay.globo.com/v/12624042/",
-      "mostrar_video": false,
-      "links": [
-        {
-          "titulo": "Frota de veículos",
-          "link": "https://globoplay.globo.com/v/12624042/"
-        },
-        {
-          "titulo": "Idosos",
-          "link": "https://globoplay.globo.com/v/12605799/"
-        },
-        {
-          "titulo": "Embriaguez",
-          "link": "https://globoplay.globo.com/v/12601817/"
-        }
-      ]
+      "mostrar_video": false
     }
   ],
   "vlrnow": [
